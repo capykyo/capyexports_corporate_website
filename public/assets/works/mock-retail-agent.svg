@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1620" viewBox="0 0 840 1620" fill="none">
+  <rect width="840" height="1620" fill="#f4f4f5"/>
+  <rect x="72" y="96" width="696" height="1428" rx="48" fill="#ffffff" stroke="#e4e4e7" stroke-width="2"/>
+  <rect x="72" y="96" width="696" height="56" rx="48" fill="#fafafa"/>
+  <circle cx="420" cy="124" r="6" fill="#d4d4d8"/>
+  <rect x="120" y="184" width="240" height="32" rx="8" fill="#18181b"/>
+  <text x="136" y="206" fill="#ffffff" font-family="PingFang SC, sans-serif" font-size="16" font-weight="600">零售导购助手</text>
+  <rect x="376" y="184" width="96" height="32" rx="16" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="394" y="206" fill="#c2410c" font-family="PingFang SC, sans-serif" font-size="13" font-weight="600">灰度测试</text>
+  <rect x="120" y="256" width="420" height="88" rx="20" fill="#f4f4f5"/>
+  <text x="144" y="292" fill="#18181b" font-family="PingFang SC, sans-serif" font-size="15">这款商品有现货吗？</text>
+  <rect x="300" y="368" width="420" height="128" rx="20" fill="#18181b"/>
+  <text x="324" y="404" fill="#ffffff" font-family="PingFang SC, sans-serif" font-size="15">有现货，当前门店库存 23 件。</text>
+  <text x="324" y="432" fill="#d4d4d8" font-family="PingFang SC, sans-serif" font-size="15">需要帮您查附近门店或生成报价单吗？</text>
+  <text x="324" y="472" fill="#71717a" font-family="PingFang SC, sans-serif" font-size="12">AI Agent · 已对接 ERP</text>
+  <rect x="120" y="520" width="360" height="72" rx="20" fill="#f4f4f5"/>
+  <text x="144" y="564" fill="#18181b" font-family="PingFang SC, sans-serif" font-size="15">查一下会员优惠</text>
+  <rect x="120" y="872" width="600" height="64" rx="16" fill="#fafafa" stroke="#e4e4e7"/>
+  <text x="144" y="912" fill="#a1a1aa" font-family="PingFang SC, sans-serif" font-size="15">输入问题，或选择快捷指令…</text>
+  <text x="420" y="1480" fill="#a1a1aa" font-family="PingFang SC, sans-serif" font-size="13" text-anchor="middle">示意界面 · 测试数据</text>
+</svg>

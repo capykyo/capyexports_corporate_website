@@ -5,8 +5,8 @@ import {
   WorkLeft,
   WorkRight,
 } from "./work";
-import Image from "next/image";
 import { site } from "@/content/site";
+import WorkDeviceMock from "./work-device-mock";
 
 const Works: React.FC = () => (
   <TileWrapper numOfPages={site.works.length}>
@@ -30,13 +30,7 @@ const Works: React.FC = () => (
                 </p>
               </WorkLeft>
               <WorkRight progress={progress}>
-                <Image
-                  src={work.image}
-                  alt={work.imageAlt}
-                  width={840}
-                  height={1620}
-                  className="w-full h-auto"
-                />
+                <WorkDeviceMock screenSrc={work.image} alt={work.imageAlt} />
               </WorkRight>
             </WorkContainer>
           )}

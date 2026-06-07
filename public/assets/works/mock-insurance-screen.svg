@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" fill="none">
+  <rect width="390" height="844" fill="#ffffff"/>
+  <rect x="16" y="88" width="200" height="28" rx="6" fill="#18181b"/>
+  <text x="28" y="106" fill="#ffffff" font-family="PingFang SC, sans-serif" font-size="13" font-weight="600">合规与安全台账</text>
+  <rect x="272" y="88" width="102" height="28" rx="6" fill="#f4f4f5" stroke="#e4e4e7"/>
+  <text x="286" y="106" fill="#52525b" font-family="PingFang SC, sans-serif" font-size="12">导出材料</text>
+  <rect x="16" y="132" width="112" height="72" rx="12" fill="#fafafa" stroke="#e4e4e7"/>
+  <text x="28" y="156" fill="#71717a" font-family="PingFang SC, sans-serif" font-size="11">待审核</text>
+  <text x="28" y="184" fill="#18181b" font-family="PingFang SC, sans-serif" font-size="22" font-weight="600">12</text>
+  <rect x="139" y="132" width="112" height="72" rx="12" fill="#fafafa" stroke="#e4e4e7"/>
+  <text x="151" y="156" fill="#71717a" font-family="PingFang SC, sans-serif" font-size="11">已通过</text>
+  <text x="151" y="184" fill="#18181b" font-family="PingFang SC, sans-serif" font-size="22" font-weight="600">186</text>
+  <rect x="262" y="132" width="112" height="72" rx="12" fill="#fafafa" stroke="#e4e4e7"/>
+  <text x="274" y="156" fill="#71717a" font-family="PingFang SC, sans-serif" font-size="11">本月告警</text>
+  <text x="274" y="184" fill="#18181b" font-family="PingFang SC, sans-serif" font-size="22" font-weight="600">3</text>
+  <rect x="16" y="220" width="358" height="36" rx="8" fill="#fafafa"/>
+  <text x="28" y="242" fill="#71717a" font-family="PingFang SC, sans-serif" font-size="12">搜索项目、机构或编号…</text>
+  <rect x="16" y="268" width="358" height="32" rx="6" fill="#f4f4f5"/>
+  <text x="28" y="288" fill="#52525b" font-family="PingFang SC, sans-serif" font-size="12" font-weight="600">项目名称</text>
+  <text x="170" y="288" fill="#52525b" font-family="PingFang SC, sans-serif" font-size="12" font-weight="600">状态</text>
+  <text x="280" y="288" fill="#52525b" font-family="PingFang SC, sans-serif" font-size="12" font-weight="600">更新日期</text>
+  <rect x="16" y="308" width="358" height="52" rx="6" fill="#ffffff" stroke="#f4f4f5"/>
+  <text x="28" y="338" fill="#18181b" font-family="PingFang SC, sans-serif" font-size="13">示例 · 安全监测点 A</text>
+  <rect x="170" y="322" width="52" height="20" rx="4" fill="#ecfdf5"/>
+  <text x="180" y="336" fill="#047857" font-family="PingFang SC, sans-serif" font-size="10">已通过</text>
+  <text x="280" y="338" fill="#71717a" font-family="PingFang SC, sans-serif" font-size="12">2026-05-28</text>
+  <rect x="16" y="368" width="358" height="52" rx="6" fill="#ffffff" stroke="#f4f4f5"/>
+  <text x="28" y="398" fill="#18181b" font-family="PingFang SC, sans-serif" font-size="13">示例 · 保单归集批次</text>
+  <rect x="170" y="382" width="52" height="20" rx="4" fill="#fff7ed"/>
+  <text x="180" y="396" fill="#c2410c" font-family="PingFang SC, sans-serif" font-size="10">待审核</text>
+  <rect x="16" y="436" width="358" height="140" rx="12" fill="#fafafa" stroke="#e4e4e7"/>
+  <text x="28" y="462" fill="#52525b" font-family="PingFang SC, sans-serif" font-size="12" font-weight="600">风险指标趋势</text>
+  <polyline points="28,542 80,512 130,524 180,484 230,496 280,462 330,472 362,450" fill="none" stroke="#18181b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="362" cy="450" r="4" fill="#18181b"/>
+  <text x="195" y="820" fill="#a1a1aa" font-family="PingFang SC, sans-serif" font-size="11" text-anchor="middle">示意界面 · 测试数据</text>
+</svg>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" fill="none">
+  <rect width="390" height="844" fill="#ffffff"/>
+  <rect x="16" y="88" width="160" height="28" rx="6" fill="#18181b"/>
+  <text x="28" y="106" fill="#ffffff" font-family="PingFang SC, sans-serif" font-size="13" font-weight="600">零售导购助手</text>
+  <rect x="184" y="88" width="72" height="28" rx="14" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="196" y="106" fill="#c2410c" font-family="PingFang SC, sans-serif" font-size="11" font-weight="600">灰度测试</text>
+  <rect x="16" y="132" width="240" height="64" rx="14" fill="#f4f4f5"/>
+  <text x="28" y="168" fill="#18181b" font-family="PingFang SC, sans-serif" font-size="14">这款商品有现货吗？</text>
+  <rect x="130" y="212" width="244" height="96" rx="14" fill="#18181b"/>
+  <text x="146" y="242" fill="#ffffff" font-family="PingFang SC, sans-serif" font-size="14">有现货，库存 23 件。</text>
+  <text x="146" y="268" fill="#d4d4d8" font-family="PingFang SC, sans-serif" font-size="13">需要查附近门店或报价单吗？</text>
+  <text x="146" y="294" fill="#71717a" font-family="PingFang SC, sans-serif" font-size="10">AI Agent · 已对接 ERP</text>
+  <rect x="16" y="324" width="200" height="52" rx="14" fill="#f4f4f5"/>
+  <text x="28" y="356" fill="#18181b" font-family="PingFang SC, sans-serif" font-size="14">查一下会员优惠</text>
+  <rect x="16" y="760" width="358" height="44" rx="12" fill="#fafafa" stroke="#e4e4e7"/>
+  <text x="28" y="787" fill="#a1a1aa" font-family="PingFang SC, sans-serif" font-size="13">输入问题，或选择快捷指令…</text>
+  <text x="195" y="820" fill="#a1a1aa" font-family="PingFang SC, sans-serif" font-size="11" text-anchor="middle">示意界面 · 测试数据</text>
+</svg>
