@@ -41,7 +41,7 @@ export const WorkRight: React.FC<{
   progress: number;
   children: React.ReactNode;
 }> = ({ progress, children }) => {
-  let translateY = Math.max(0, 50 - (progress - 0.5) * 50);
+  const translateY = Math.max(0, 50 - (progress - 0.5) * 50);
   return (
     <div
       className="flex flex-1 lg:items-center justify-center h-screen"

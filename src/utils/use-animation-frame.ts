@@ -1,23 +1,30 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 const useAnimationFrame = (enabled: boolean, callback: () => void) => {
-    const requestRef = useRef<ReturnType<typeof requestAnimationFrame>>();
-    const animate = useCallback(() => {
-        callback()
-        requestRef.current = requestAnimationFrame(animate);
-    }, [callback]);
+  const requestRef = useRef<ReturnType<typeof requestAnimationFrame> | undefined>(
+    undefined,
+  );
+  const callbackRef = useRef(callback);
 
-    useEffect(() => {
-        if (enabled) {
-            requestRef.current = requestAnimationFrame(animate);
-            return () => {
-                if (requestRef.current) {
-                    cancelAnimationFrame(requestRef.current!);
-                }
-            }
-        }
+  useEffect(() => {
+    callbackRef.current = callback;
+  }, [callback]);
 
-    }, [enabled, animate]);
-}
+  useEffect(() => {
+    if (!enabled) return;
 
-export default useAnimationFrame
+    const animate = () => {
+      callbackRef.current();
+      requestRef.current = requestAnimationFrame(animate);
+    };
+
+    requestRef.current = requestAnimationFrame(animate);
+    return () => {
+      if (requestRef.current) {
+        cancelAnimationFrame(requestRef.current);
+      }
+    };
+  }, [enabled]);
+};
+
+export default useAnimationFrame;

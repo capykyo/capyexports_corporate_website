@@ -13,10 +13,10 @@ type Meteor = {
   y: number;
   delay: number;
   duration: number;
-  /** Screen-space travel angle: 0 = right, 90 = down */
-  travelDeg: number;
-  distance: number;
   length: number;
+  dx: number;
+  dy: number;
+  travelDeg: number;
 };
 
 function createSeededRandom(seed: number): () => number {
@@ -33,34 +33,80 @@ function generateStars(count: number): Star[] {
 
   for (let i = 0; i < count; i += 1) {
     stars.push({
-      x: random() * 100,
-      y: random() * 46,
-      size: 0.8 + random() * 2.8,
-      delay: random() * 6,
-      duration: 3 + random() * 5,
+      x: Math.round(random() * 10000) / 100,
+      y: Math.round(random() * 4600) / 100,
+      size: Math.round((0.8 + random() * 2.8) * 100) / 100,
+      delay: Math.round(random() * 600) / 100,
+      duration: Math.round((3 + random() * 5) * 100) / 100,
     });
   }
 
   return stars;
 }
 
-function meteorMotion(meteor: Meteor): { dx: number; dy: number } {
-  const rad = (meteor.travelDeg * Math.PI) / 180;
-  return {
-    dx: Math.cos(rad) * meteor.distance,
-    dy: Math.sin(rad) * meteor.distance,
-  };
-}
-
 const STARS = generateStars(48);
 
 const METEORS: Meteor[] = [
-  { x: 78, y: 8, delay: 0, duration: 14, travelDeg: 135, distance: 160, length: 100 },
-  { x: 18, y: 12, delay: 4, duration: 16, travelDeg: 55, distance: 150, length: 90 },
-  { x: 62, y: 5, delay: 8, duration: 13, travelDeg: 118, distance: 170, length: 105 },
-  { x: 42, y: 10, delay: 2, duration: 15, travelDeg: 68, distance: 140, length: 95 },
-  { x: 88, y: 7, delay: 6, duration: 17, travelDeg: 128, distance: 155, length: 92 },
-  { x: 30, y: 6, delay: 10, duration: 14, travelDeg: 62, distance: 145, length: 88 },
+  {
+    x: 78,
+    y: 8,
+    delay: 0,
+    duration: 14,
+    length: 100,
+    travelDeg: 135,
+    dx: -113.14,
+    dy: 113.14,
+  },
+  {
+    x: 18,
+    y: 12,
+    delay: 4,
+    duration: 16,
+    length: 90,
+    travelDeg: 55,
+    dx: 86.04,
+    dy: 122.87,
+  },
+  {
+    x: 62,
+    y: 5,
+    delay: 8,
+    duration: 13,
+    length: 105,
+    travelDeg: 118,
+    dx: -79.81,
+    dy: 150.1,
+  },
+  {
+    x: 42,
+    y: 10,
+    delay: 2,
+    duration: 15,
+    length: 95,
+    travelDeg: 68,
+    dx: 52.52,
+    dy: 129.81,
+  },
+  {
+    x: 88,
+    y: 7,
+    delay: 6,
+    duration: 17,
+    length: 92,
+    travelDeg: 128,
+    dx: -95.38,
+    dy: 122.08,
+  },
+  {
+    x: 30,
+    y: 6,
+    delay: 10,
+    duration: 14,
+    length: 88,
+    travelDeg: 62,
+    dx: 68.13,
+    dy: 128.13,
+  },
 ];
 
 const HeroBackground: React.FC = () => {
@@ -73,47 +119,45 @@ const HeroBackground: React.FC = () => {
           <span
             key={`star-${index}`}
             className={styles.star}
-            style={{
-              left: `${star.x}%`,
-              top: `${star.y}%`,
-              width: star.size,
-              height: star.size,
-              animationDelay: `${star.delay}s`,
-              animationDuration: `${star.duration}s`,
-            }}
+            style={
+              {
+                left: `${star.x}%`,
+                top: `${star.y}%`,
+                width: star.size,
+                height: star.size,
+                "--delay": `${star.delay}s`,
+                "--duration": `${star.duration}s`,
+              } as React.CSSProperties
+            }
           />
         ))}
 
-        {METEORS.map((meteor, index) => {
-          const { dx, dy } = meteorMotion(meteor);
-
-          return (
+        {METEORS.map((meteor, index) => (
+          <span
+            key={`meteor-${index}`}
+            className={styles.meteorTrack}
+            style={
+              {
+                left: `${meteor.x}%`,
+                top: `${meteor.y}%`,
+                "--dx": `${meteor.dx}px`,
+                "--dy": `${meteor.dy}px`,
+                "--delay": `${meteor.delay}s`,
+                "--duration": `${meteor.duration}s`,
+              } as React.CSSProperties
+            }
+          >
             <span
-              key={`meteor-${index}`}
-              className={styles.meteorTrack}
+              className={styles.meteorStreak}
               style={
                 {
-                  left: `${meteor.x}%`,
-                  top: `${meteor.y}%`,
-                  "--dx": `${dx}px`,
-                  "--dy": `${dy}px`,
-                  animationDelay: `${meteor.delay}s`,
-                  animationDuration: `${meteor.duration}s`,
+                  width: meteor.length,
+                  "--travel": `${meteor.travelDeg}deg`,
                 } as React.CSSProperties
               }
-            >
-              <span
-                className={styles.meteorStreak}
-                style={
-                  {
-                    width: meteor.length,
-                    "--travel": `${meteor.travelDeg}deg`,
-                  } as React.CSSProperties
-                }
-              />
-            </span>
-          );
-        })}
+            />
+          </span>
+        ))}
       </div>
 
       <div className={styles.horizonScene}>

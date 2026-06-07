@@ -1,6 +1,7 @@
 import s from "@/styles/skills.module.css";
 import { ScrollContext } from "@/utils/scroll-observer";
-import { useContext, useRef } from "react";
+import { getSectionScrollPercent } from "@/utils/scroll-progress";
+import { useContext, useLayoutEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 
 const opacityForBlock = (sectionProgress: number, blockNo: number) => {
@@ -13,22 +14,20 @@ const Skills: React.FC = () => {
   const { scrollY } = useContext(ScrollContext);
   const refContainer = useRef<HTMLDivElement>(null);
   const numOfPages = site.skills.length;
-  let progress = 0;
-  const { current: elContainer } = refContainer;
-  if (elContainer) {
-    const { clientHeight, offsetTop } = elContainer;
-    const screenH = window.innerHeight;
-    const halfH = screenH / 2;
-    const percentY =
-      Math.min(
-        clientHeight + halfH,
-        Math.max(-screenH, scrollY - offsetTop) + halfH
-      ) / clientHeight;
-    progress = Math.min(
-      numOfPages - 0.5,
-      Math.max(0.5, percentY * numOfPages)
+  const [progress, setProgress] = useState(0);
+
+  useLayoutEffect(() => {
+    const el = refContainer.current;
+    if (!el) return;
+    const percentY = getSectionScrollPercent(
+      scrollY,
+      el.clientHeight,
+      el.offsetTop,
     );
-  }
+    setProgress(
+      Math.min(numOfPages - 0.5, Math.max(0.5, percentY * numOfPages)),
+    );
+  }, [scrollY, numOfPages]);
 
   return (
     <div ref={refContainer} className="bg-black text-white">

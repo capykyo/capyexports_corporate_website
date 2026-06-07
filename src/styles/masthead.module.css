@@ -28,13 +28,16 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.9);
   box-shadow: 0 0 4px rgba(255, 255, 255, 0.45);
-  animation: starTwinkle 4s ease-in-out infinite;
+  animation: starTwinkle var(--duration, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
 }
 
 .meteorTrack {
   position: absolute;
   opacity: 0;
   animation-name: meteorTrack;
+  animation-duration: var(--duration, 14s);
+  animation-delay: var(--delay, 0s);
   animation-timing-function: ease-out;
   animation-iteration-count: infinite;
   pointer-events: none;

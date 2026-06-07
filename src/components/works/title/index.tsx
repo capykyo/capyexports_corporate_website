@@ -1,5 +1,6 @@
-import React, { useRef, useContext } from "react";
+import React, { useContext, useLayoutEffect, useRef, useState } from "react";
 import { ScrollContext } from "@/utils/scroll-observer";
+import { getSectionScrollPercent } from "@/utils/scroll-progress";
 
 type WrapperProps = {
   children: React.ReactNode;
@@ -21,19 +22,18 @@ export const TileWrapper: React.FC<WrapperProps> = ({
 }) => {
   const { scrollY } = useContext(ScrollContext);
   const refContainer = useRef<HTMLDivElement>(null);
-  const { current: elContainer } = refContainer;
-  let currentPage = 0;
-  if (elContainer) {
-    const { clientHeight, offsetTop } = elContainer;
-    const screenH = window.innerHeight;
-    const halfH = screenH / 2;
-    const percentY =
-      Math.min(
-        clientHeight + halfH,
-        Math.max(-screenH, scrollY - offsetTop) + halfH
-      ) / clientHeight;
-    currentPage = percentY * numOfPages;
-  }
+  const [currentPage, setCurrentPage] = useState(0);
+
+  useLayoutEffect(() => {
+    const el = refContainer.current;
+    if (!el) return;
+    const percentY = getSectionScrollPercent(
+      scrollY,
+      el.clientHeight,
+      el.offsetTop,
+    );
+    setCurrentPage(percentY * numOfPages);
+  }, [scrollY, numOfPages]);
   return (
     <TileContext.Provider value={{ numOfPages, currentPage }}>
       <div

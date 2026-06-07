@@ -1,21 +1,20 @@
 import Image from "next/image";
-import { useRef, useContext, useState, useCallback } from "react";
+import { useRef, useContext, useState, useCallback, useLayoutEffect } from "react";
 import { ScrollContext } from "@/utils/scroll-observer";
 import { site } from "@/content/site";
 import HeroBackground from "./hero-background";
 
 const Masthead: React.FC = () => {
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [progress, setProgress] = useState(0);
   const refContainer = useRef<HTMLDivElement>(null);
   const { scrollY } = useContext(ScrollContext);
 
-  let progress = 0;
-
-  const { current: elContainer } = refContainer;
-
-  if (elContainer) {
-    progress = Math.min(1, scrollY / elContainer.clientHeight);
-  }
+  useLayoutEffect(() => {
+    const el = refContainer.current;
+    if (!el) return;
+    setProgress(Math.min(1, scrollY / el.clientHeight));
+  }, [scrollY]);
 
   const handleImageLoaded = useCallback(() => {
     setImageLoaded(true);
