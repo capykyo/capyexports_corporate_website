@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1620" viewBox="0 0 840 1620" fill="none">
+  <rect width="840" height="1620" fill="#111"/>
+  <rect x="48" y="160" width="744" height="400" rx="24" fill="#1f1f1f" stroke="#333" stroke-width="2"/>
+  <rect x="96" y="220" width="400" height="24" rx="4" fill="#333"/>
+  <rect x="96" y="280" width="648" height="16" rx="4" fill="#2a2a2a"/>
+  <rect x="96" y="320" width="580" height="16" rx="4" fill="#2a2a2a"/>
+  <rect x="96" y="360" width="520" height="16" rx="4" fill="#2a2a2a"/>
+  <rect x="48" y="620" width="744" height="240" rx="24" fill="#1a1a1a" stroke="#2a2a2a" stroke-width="2"/>
+  <text x="420" y="980" fill="#666" font-family="system-ui,sans-serif" font-size="28" text-anchor="middle">AI · zgö. · ý›:</text>
+  <text x="420" y="1030" fill="#444" font-family="system-ui,sans-serif" font-size="20" text-anchor="middle">`Mþ</text>
+</svg>
