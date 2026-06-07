@@ -133,7 +133,7 @@ const ContactUs: React.FC = () => {
                 required
                 maxLength={128}
                 placeholder={site.contact.placeholders.companyName}
-                className="bg-black border-2 outline-none border-white rounded-3xl text-white px-8 py-2"
+                className="bg-black border-2 outline-hidden border-white rounded-3xl text-white px-8 py-2"
                 onChange={handleOnChange}
                 value={inputs.companyName}
               />
@@ -143,7 +143,7 @@ const ContactUs: React.FC = () => {
                 name="email"
                 required
                 placeholder={site.contact.placeholders.email}
-                className="bg-black border-2 outline-none border-white rounded-3xl text-white px-8 py-2"
+                className="bg-black border-2 outline-hidden border-white rounded-3xl text-white px-8 py-2"
                 onChange={handleOnChange}
                 value={inputs.email}
               />
@@ -151,7 +151,7 @@ const ContactUs: React.FC = () => {
                 id="industry"
                 name="industry"
                 required
-                className="bg-black border-2 outline-none border-white rounded-3xl text-white px-8 py-2 appearance-none"
+                className="bg-black border-2 outline-hidden border-white rounded-3xl text-white px-8 py-2 appearance-none"
                 onChange={handleOnChange}
                 value={inputs.industry}
               >
@@ -169,7 +169,7 @@ const ContactUs: React.FC = () => {
                 id="message"
                 maxLength={1048576}
                 placeholder={site.contact.placeholders.message}
-                className="bg-black border-2 outline-none border-white rounded-3xl text-white px-8 py-6 min-h-[12em]"
+                className="bg-black border-2 outline-hidden border-white rounded-3xl text-white px-8 py-6 min-h-[12em]"
                 required
                 onChange={handleOnChange}
                 value={inputs.message}

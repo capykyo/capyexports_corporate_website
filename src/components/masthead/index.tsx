@@ -30,7 +30,7 @@ const Masthead: React.FC = () => {
     >
       <HeroBackground />
       <div
-        className={`flex-grow-0 pt-10 transition-opacity duration-1000 ${
+        className={`grow-0 pt-10 transition-opacity duration-1000 ${
           imageLoaded ? "opacity-95" : "opacity-0 -translate-y-10"
         }`}
       >
@@ -49,7 +49,7 @@ const Masthead: React.FC = () => {
         </h2>
       </div>
       <div
-        className={`opacity-95 flex-grow-0 pb-20 md:pd-10 transition-all duration-1000 ${
+        className={`opacity-95 grow-0 pb-20 md:pd-10 transition-all duration-1000 ${
           imageLoaded ? "opacity-95" : "opacity-0 -translate-y-10"
         }`}
       >
