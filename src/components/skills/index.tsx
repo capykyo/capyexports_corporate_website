@@ -31,16 +31,21 @@ const Skills: React.FC = () => {
 
   return (
     <div ref={refContainer} className="bg-black text-white">
-      <div className="min-h-screen max-w-5xl mx-auto px-10 lg:px-20 py-24 md:py-28 lg:py-36 flex flex-col justify-center items-center text-3xl md:text-5xl lg:text-6xl tracking-tight font-semibold">
-        <div className="leading-relaxed">
-          {site.skills.map((text, index) => (
-            <span
-              key={index}
-              className={`${s.skillText} ${index < site.skills.length - 1 ? "inline-block after:content-['_']" : "inline-block"}`}
+      <div className="min-h-screen max-w-5xl mx-auto px-10 lg:px-20 py-24 md:py-28 lg:py-36 flex flex-col justify-center items-center">
+        <div className="w-full space-y-10 md:space-y-12">
+          {site.skills.map((skill, index) => (
+            <div
+              key={skill.title}
+              className={`${s.skillText} tracking-tight`}
               style={{ opacity: opacityForBlock(progress, index) }}
             >
-              {text}
-            </span>
+              <p className="text-3xl md:text-5xl lg:text-6xl font-semibold leading-snug">
+                {skill.title}
+              </p>
+              <p className="mt-3 text-xl md:text-2xl lg:text-3xl font-normal text-zinc-400 leading-relaxed">
+                {skill.description}
+              </p>
+            </div>
           ))}
         </div>
       </div>
